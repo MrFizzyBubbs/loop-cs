@@ -1,6 +1,6 @@
 import { CSTask } from "./task";
 import { CombatResources, Engine, Outfit } from "grimoire-kolmafia";
-import { $effect, $skill, have } from "libram";
+import { $effect, $skill, get, have } from "libram";
 import { myClass, myHp, myMaxhp, userConfirm, useSkill } from "kolmafia";
 import { equipDefaults } from "./outfit";
 import { freeKillSources } from "./resources";
@@ -45,6 +45,13 @@ export class CSEngine extends Engine<CombatActions, CSTask> {
   prepare(task: CSTask): void {
     super.prepare(task);
     if (task.combat !== undefined && myHp() < myMaxhp() * 0.9) useSkill($skill`Cannelloni Cocoon`);
+  }
+
+  do(task: CSTask): void {
+    const lastLightsOut = get("lastLightsOutTurn");
+    super.do(task);
+    // Retry after a free Lights Out noncombat
+    if (get("lastLightsOutTurn") !== lastLightsOut) super.do(task);
   }
 
   post(task: CSTask): void {
