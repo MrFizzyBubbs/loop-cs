@@ -11339,6 +11339,14 @@ var CSEngine = /*#__PURE__*/function (_Engine) {
       if (task.combat !== undefined && kolmafia.myHp() < kolmafia.myMaxhp() * 0.9) kolmafia.useSkill($skill(_templateObject$d || (_templateObject$d = _taggedTemplateLiteral(["Cannelloni Cocoon"]))));
     }
   }, {
+    key: "do",
+    value: function _do(task) {
+      var lastLightsOut = get$1("lastLightsOutTurn");
+      _superPropGet(CSEngine, "do", this, 3)([task]);
+      // Retry after a free Lights Out noncombat
+      if (get$1("lastLightsOutTurn") !== lastLightsOut) _superPropGet(CSEngine, "do", this, 3)([task]);
+    }
+  }, {
     key: "post",
     value: function post(task) {
       _superPropGet(CSEngine, "post", this, 3)([task]);
